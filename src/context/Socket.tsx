@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import io, { Socket } from 'socket.io-client';
+import React from 'react';
+import io from 'socket.io-client';
 
 export interface Update {
     slide: string;
@@ -8,31 +8,45 @@ export interface Update {
 export interface Shortcut {
     index: number;
 }
-export type Message = string | Shortcut | Update;
-export type onMessage = (message) => void;
 
-export interface SocketContext {
-    socket: Socket;
-    suscribe: (event: string, onmessage: onMessage) => void;
-    emit: (event: string, message: Message) => void;
+type Handler = (payload?: any) => void;
+
+export interface Bus {
+    address: string | null;
+    on: (event: string, handler: Handler) => () => void;
+    emit: (event: string, payload?: unknown) => void;
 }
 
-export const voidContext: SocketContext = {
-    socket: Socket,
-    suscribe: (event: string, onmessage: onMessage) => console.warn('undefined'),
-    emit: (event: string, message: Message) => console.warn('undefined'),
-};
+const PLACEHOLDER = 'this-is-a-dummy-config';
+const RELAY_PORT = 3002;
 
-export const SocketContext = React.createContext(voidContext);
+function remoteAddress(): string | null {
+    const fromQuery = new URLSearchParams(window.location.search).get('remote');
+    if (fromQuery) return fromQuery;
+    const injected = window.serverIP;
+    if (injected && injected !== PLACEHOLDER) return injected;
+    return null;
+}
 
-export const SocketProvider = ({ children }) => {
-    const [socket] = useState<Socket>(io('http://localhost:3002'));
-    const emit = (event: string, message: Message) => {
-        socket.emit(event, message);
+function createBus(): Bus {
+    const address = remoteAddress();
+    const socket = address ? io(`http://${address}:${RELAY_PORT}`) : null;
+    const on = (event: string, handler: Handler) => {
+        socket?.on(event, handler);
+        return () => {
+            socket?.off(event, handler);
+        };
     };
-    const suscribe = (event: string, onMessage: onMessage) => {
-        socket.on(event, onMessage);
+    const emit = (event: string, payload?: unknown) => {
+        socket?.emit(event, payload);
     };
-    const context = { socket, suscribe, emit };
-    return <SocketContext.Provider value={context}>{children}</SocketContext.Provider>;
-};
+    return { address, on, emit };
+}
+
+export const bus = createBus();
+
+export const SocketContext = React.createContext<{ socket: Bus }>({ socket: bus });
+
+export const SocketProvider: React.FC = ({ children }) => (
+    <SocketContext.Provider value={{ socket: bus }}>{children}</SocketContext.Provider>
+);

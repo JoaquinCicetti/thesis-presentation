@@ -69,7 +69,7 @@ const Speed: React.FC = () => {
         updateTitle('Procesamiento de una señal');
     }, [updateTitle]);
     useEffect(() => {
-        socket.on('iterate', iterate);
+        return socket.on('iterate', iterate);
     }, [socket]);
 
     return (

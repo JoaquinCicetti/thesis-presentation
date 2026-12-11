@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import posed from 'react-pose';
 import { useTitle } from '../../hooks';
 import './MainBlocks.scss';
+import { asset } from '../../assets';
 
 const AnimatedList = posed.ul({
     exit: {
@@ -18,7 +19,7 @@ const AnimatedItem = posed.li({
 });
 const WhatIs: React.FC = () => {
     const { updateTitle } = useTitle();
-    const urlPrefix = process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+    const urlPrefix = asset('icons');
     useEffect(() => {
         updateTitle('Partes principales');
     }, [updateTitle]);

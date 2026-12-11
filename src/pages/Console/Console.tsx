@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import posed from 'react-pose';
 import { useTitle } from '../../hooks';
 import './Console.scss';
+import { asset } from '../../assets';
 
 const CentralIcon = posed.div({
     exit: { opacity: 0, scale: 0 },
@@ -18,7 +19,7 @@ const Lines = posed.span({
 const Console: React.FC = () => {
     const { updateTitle } = useTitle();
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
     useEffect(() => {
         updateTitle('Consola');
     }, [updateTitle]);

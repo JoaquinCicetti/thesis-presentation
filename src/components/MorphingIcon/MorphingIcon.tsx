@@ -29,9 +29,8 @@ interface Props {
     icon: string;
     width?: number;
     height?: number;
-    ref?: any;
 }
-const MorphingIcon: React.FC<Props> = ({ className, icon, height, width }, ref) => {
+const MorphingIcon = ({ className, icon, height, width }: Props, ref: React.Ref<SVGSVGElement>) => {
     return (
         <svg
             ref={ref}

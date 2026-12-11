@@ -1,3 +1,4 @@
+import { asset } from '../../assets';
 import React, { useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import ReactSpeedometer from 'react-d3-speedometer';
 import {
@@ -25,7 +26,7 @@ const CalibrationMethods: React.FC = () => {
     const [dataset, setDataset] = useState<Array<Data>>(initial);
     const [currentValue, setCurrentValue] = useState<number>(0);
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
 
     const weight = useMemo(() => Math.random() * 30 + 5, [active]);
     const addData = useCallback((): void => {
@@ -62,7 +63,7 @@ const CalibrationMethods: React.FC = () => {
     }, [updateTitle]);
 
     useEffect(() => {
-        socket.on('iterate', iterate);
+        return socket.on('iterate', iterate);
     }, [socket]);
     return (
         <div className="slide calibration-methods">

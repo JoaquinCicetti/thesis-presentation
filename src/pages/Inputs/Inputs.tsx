@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import posed from 'react-pose';
 import { useTitle } from '../../hooks';
 import './Inputs.scss';
+import { asset } from '../../assets';
 
 const AnimatedDiagram = posed.div({
     exit: {
@@ -22,7 +23,7 @@ const AnimatedBlock = posed.div({
 const Inputs: React.FC = () => {
     const { updateTitle } = useTitle();
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/images' : '/thesis-presentation/images';
+        asset('images');
     useEffect(() => {
         updateTitle('Procesamiento de entradas');
     }, [updateTitle]);

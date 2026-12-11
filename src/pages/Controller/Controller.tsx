@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import posed from 'react-pose';
 import { useTitle } from '../../hooks';
 import './Controller.scss';
+import { asset } from '../../assets';
 
 const Controller = posed.div({
     exit: { opacity: 0, rotateY: '-90deg', transition: { duration: 200, delay: 400 } },
@@ -11,7 +12,7 @@ const Controller = posed.div({
 const Schematic: React.FC = () => {
     const { updateTitle } = useTitle();
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/images' : '/thesis-presentation/images';
+        asset('images');
     useEffect(() => {
         updateTitle('Selección del controlador');
     }, [updateTitle]);

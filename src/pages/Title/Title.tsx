@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { useTitle } from '../../hooks';
 import './Title.scss';
+import { asset } from '../../assets';
 
 const Title: React.FC = () => {
     const { updateTitle } = useTitle();
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
     useEffect(() => {
         updateTitle('Proyecto final de ingeniería');
     }, [updateTitle]);

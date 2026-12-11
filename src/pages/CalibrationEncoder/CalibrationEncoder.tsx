@@ -1,3 +1,4 @@
+import { asset } from '../../assets';
 import React, { useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import {
     LineChart,
@@ -23,7 +24,7 @@ const CalibrationEncoder: React.FC = () => {
     const [currentValue, setCurrentValue] = useState<number>(0);
     const weight = useMemo(() => Math.random() * 600 + 500, [active]);
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
 
     const addData = useCallback((): void => {
         const noise = (Math.random() - 0.5) * 3;
@@ -57,7 +58,7 @@ const CalibrationEncoder: React.FC = () => {
     }, [updateTitle]);
 
     useEffect(() => {
-        socket.on('iterate', iterate);
+        return socket.on('iterate', iterate);
     }, [socket]);
     return (
         <div className="slide calibration">

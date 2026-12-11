@@ -33,7 +33,7 @@ const CurrentSituation: React.FC = () => {
         Space: iterate,
     });
     useEffect(() => {
-        socket.on('iterate', iterate);
+        return socket.on('iterate', iterate);
     }, [socket]);
 
     useEffect(() => {

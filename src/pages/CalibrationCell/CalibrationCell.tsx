@@ -1,3 +1,4 @@
+import { asset } from '../../assets';
 import React, { useContext, useEffect, useState } from 'react';
 import {
     LineChart,
@@ -46,7 +47,7 @@ const CalibrationCell: React.FC = () => {
     const [step, setStep] = useState<number>(0);
     const visibleData = data.slice(0, step);
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
 
     const iterate = (): void => {
         setStep((prev: number) => {
@@ -62,7 +63,7 @@ const CalibrationCell: React.FC = () => {
     }, [updateTitle]);
 
     useEffect(() => {
-        socket.on('iterate', iterate);
+        return socket.on('iterate', iterate);
     }, [socket]);
     return (
         <div className="slide calibration">

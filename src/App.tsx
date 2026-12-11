@@ -1,3 +1,4 @@
+import { asset } from './assets';
 import React, { useState, useRef, useEffect, useContext } from 'react';
 import posed, { PoseGroup } from 'react-pose';
 import { Route, Switch, Link, useHistory, useLocation } from 'react-router-dom';
@@ -30,12 +31,6 @@ import {
 import { useTitle, useKeyDown } from './hooks';
 import './App.scss';
 
-declare global {
-    interface Window {
-        serverIP: string;
-    }
-}
-
 const App: React.FC = () => {
     const leftArrow = useRef(null);
     const rightArrow = useRef(null);
@@ -46,7 +41,7 @@ const App: React.FC = () => {
     const [devices, setDevices] = useState(0);
 
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/icons' : '/thesis-presentation/icons';
+        asset('icons');
 
     const clickRight = (): void => {
         if (rightArrow && rightArrow.current && typeof rightArrow.current.click === 'function')
@@ -110,7 +105,6 @@ const App: React.FC = () => {
                     const index = pageIndex.indexOf(pathname.replace('/', ''));
                     const nextSlide = pageIndex[index + 1] || '';
                     const prevSlide = pageIndex[index - 1] || '';
-                    const serverIP = window.serverIP || 'localhost';
                     return (
                         <PoseGroup>
                             <Header
@@ -213,15 +207,22 @@ const App: React.FC = () => {
                                                 alt="icon-arrow-right"
                                                 src={`${urlPrefix}/arrow-right.png`}
                                             />
+                                        ) : !socket.address ? (
+                                            <div className="connections">
+                                                <img
+                                                    alt="icon-arrow-right"
+                                                    src={`${urlPrefix}/arrow-right.png`}
+                                                />
+                                                <p className="qrdetail">Comenzar</p>
+                                            </div>
                                         ) : (
                                             <div className="connections">
-                                                {' '}
                                                 <QRCode
                                                     level="L"
                                                     fgColor="#377771"
                                                     size={150}
                                                     bgColor="#ffffff00"
-                                                    value={`http://${serverIP}:3002/control`}
+                                                    value={`http://${socket.address}:3002/control`}
                                                 />
                                                 <p className="qrdetail">Conectar control</p>
                                                 <div className="devices">

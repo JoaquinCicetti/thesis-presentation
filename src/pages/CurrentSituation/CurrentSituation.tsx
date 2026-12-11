@@ -3,6 +3,7 @@ import posed from 'react-pose';
 import { useTitle, useKeyDown } from '../../hooks';
 import { SocketContext } from '../../context/Socket';
 import './CurrentSituation.scss';
+import { asset } from '../../assets';
 
 const AnimatedList = posed.div({
     exit: {
@@ -63,7 +64,7 @@ const CurrentSituation: React.FC = () => {
     const { updateTitle } = useTitle();
     const [index, setIndex] = useState(sources.length - 1);
     const urlPrefix =
-        process.env.NODE_ENV === 'development' ? '/images' : '/thesis-presentation/images';
+        asset('images');
     const interval = useRef(null);
 
     const iterate = () => {
@@ -83,7 +84,7 @@ const CurrentSituation: React.FC = () => {
 
     useEffect(() => {
         // next image
-        socket.on('iterate', () => {
+        return socket.on('iterate', () => {
             clearInterval(interval.current);
             iterate();
             // stop animation
